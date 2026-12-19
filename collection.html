@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<!-- DESIGN PREVIEW of the friskedrag.no home page. Static mock-up: same sections, text and links as the live Shopify page, new styling. -->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kit – Friske drag (forhåndsvisning)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#103c8c;      /* main colour: royal blue between the logo navy and brand blue */
+  --blue:#1463b8;      /* accent: second panel, contact card, hovers */
+  --ink:#2c3c4d;       /* body text */
+  --mist:#f0f2f5;      /* soft background */
+  --line:rgba(44,60,77,.14);
+  --green:#008060;     /* confirm button */
+  --red:#e2231a;
+  --radius:18px;
+  --display:"Bricolage Grotesque","Manrope",system-ui,sans-serif;   /* headings, prices */
+  --text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;  /* body and interface */
+  --wrap:1360px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,.perks li::after{font-family:var(--display)}
+ul{list-style:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+/* gentle hover: colours and shadows ease in, nothing moves */
+a,button,a *,button *,a::before,a::after,input,select,textarea,.card,.card *,.order{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease,filter .2s ease}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+/* ---------- announcement ---------- */
+.notice{position:relative;overflow:hidden;background:#0a1f4f;color:#fff;font-size:14px;font-weight:600;letter-spacing:.01em}
+.notice__tag{position:absolute;z-index:1;left:0;top:0;bottom:0;display:grid;place-items:center;width:84px;padding-right:6px;background:#0e57a5;border-radius:0 999px 999px 0;box-shadow:0 0 0 6px #0a1f4f}
+.notice__tag svg{width:21px;height:21px;color:#fff}
+.notice .ni{flex:none;width:17px;height:17px;margin-right:10px;color:#8fb8ff}
+.notice__track{display:flex;width:max-content;animation:notice 60s linear infinite}
+.notice:hover .notice__track{animation-play-state:paused}
+.notice p{display:flex;flex:none;padding:10px 0;white-space:nowrap}
+.notice p span{display:inline-flex;align-items:center;white-space:pre}
+.notice a{display:inline-flex;align-items:center;gap:7px;height:28px;margin-left:12px;padding:0 13px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;letter-spacing:0;color:var(--navy)}
+.notice a svg{width:13px;height:13px}
+.notice i{flex:none;width:1px;height:16px;margin:0 30px;background:rgba(255,255,255,.26)}
+.notice a:hover{background:#e8efff}
+@keyframes notice{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.notice__track{animation:none}}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top__row{display:flex;align-items:center;gap:28px;height:84px}
+.top__logo img{height:54px;width:auto}
+.top__phone{margin-left:auto;display:flex;align-items:center;gap:12px}
+.top__phone svg{width:22px;height:22px;color:var(--navy)}
+.top__phone b{display:block;font-size:19px;line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.top__phone span{display:block;font-size:12.5px;color:#66727f}
+.search{position:relative;width:290px}
+.search input{width:100%;height:46px;border:1px solid transparent;border-radius:999px;background:var(--mist);padding:0 18px 0 46px;font:inherit;font-size:15.5px;color:var(--ink)}
+.search input::placeholder{color:#7b8691}
+.search input:focus{outline:none;background:#fff;border-color:var(--blue)}
+.search svg{position:absolute;left:17px;top:14px;width:18px;height:18px;color:#7b8691}
+.top__icons{display:flex;gap:6px}
+.iconbtn{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;color:var(--navy)}
+.iconbtn:hover{background:var(--mist)}
+.iconbtn svg{width:22px;height:22px}
+/* ---------- category tiles under the header ---------- */
+.tiles{padding:18px 0 0}
+.tiles ul{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink)}
+.tiles img{width:46px;height:46px}
+.tiles a:hover{border-color:var(--navy);box-shadow:0 12px 24px rgba(16,60,140,.14)}
+.tiles a[aria-current]{background:var(--navy);border-color:transparent;color:#fff;box-shadow:0 12px 24px rgba(16,60,140,.28)}
+.tiles a[aria-current] img{filter:brightness(0) invert(1)}
+/* ---------- hero ---------- */
+.hero{padding:18px 0 0}
+.hero__box{position:relative;overflow:hidden;border-radius:28px;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--navy);color:#fff}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:screen;filter:grayscale(1) brightness(1.25) contrast(1.1)}
+.hero__box::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(16,60,140,.3)}
+.hero__in{position:relative;z-index:2;padding:72px 72px 44px;max-width:860px}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#a9c8ff}
+.hero__eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{margin-top:18px;font-size:112px;line-height:.92;font-weight:700;letter-spacing:-.03em}
+.hero p{margin-top:26px;max-width:520px;font-size:21px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.9)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero__card{position:absolute;z-index:2;right:56px;top:56px;width:372px;padding:22px 22px 14px;border-radius:24px;background:rgba(10,31,79,.42);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.hero__cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#a9c8ff}
+.hero__cardhead a{letter-spacing:0;text-transform:none;font-size:14.5px;color:#fff;border-bottom:1px solid rgba(255,255,255,.5)}
+.hero__card li+li{border-top:1px solid rgba(255,255,255,.14)}
+.hero__card li a{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:14px;padding:13px 0}
+.hero__card li i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12)}
+.hero__card li img{width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}
+.hero__card li b{display:block;font-size:15.5px;line-height:1.25;font-weight:600}
+.hero__card li em{display:block;margin-top:3px;font-style:normal;font-size:15px;font-weight:800;color:#cfe1ff;font-variant-numeric:tabular-nums}
+.hero__card li svg{width:30px;height:30px;padding:8px;border-radius:50%;background:#fff;color:var(--navy)}
+.hero__chips{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 20px 20px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.16);backdrop-filter:blur(14px)}
+.hero__chips li{display:flex;align-items:center;gap:14px;padding:20px 24px;background:rgba(10,31,79,.5);font-size:16px;font-weight:600;line-height:1.3}
+.hero__chips svg{flex:none;width:26px;height:26px;color:#a9c8ff}
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;height:54px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:700}
+.btn svg{width:18px;height:18px}
+.btn--light{background:#fff;color:var(--navy)}
+.btn--light:hover{background:#e8efff}
+.btn--ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn--navy{background:var(--navy);color:#fff}
+.btn--navy:hover{background:var(--blue)}
+/* ---------- section scaffolding ---------- */
+.sec{padding:104px 0}
+.sec--mist{background:var(--mist)}
+.sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.sec__head h2{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.sec__head h2::before,.perks h2::before{content:"";display:block;width:48px;height:5px;border-radius:5px;margin-bottom:20px;background:var(--blue)}
+.more{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;font-weight:600;color:var(--navy);white-space:nowrap}
+.more:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.more svg{width:18px;height:18px}
+/* ---------- Kategorier ---------- */
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.cat{position:relative;display:block;aspect-ratio:4/5;padding:20px 20px 0;border-radius:24px;overflow:hidden;background:#f2f3f5}
+.cat::before{content:"";position:absolute;inset:0;background:var(--navy);opacity:0}
+.cat span{position:relative;z-index:1;display:block;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.cat b{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy)}
+.cat b svg{width:15px;height:15px}
+.cat i{position:absolute;right:-10%;bottom:-8%;width:82%;aspect-ratio:1}
+.cat img{width:100%;height:100%;object-fit:contain;transform:rotate(-10deg)}
+.cat:hover{box-shadow:0 24px 46px rgba(16,60,140,.3)}
+.cat:hover::before{opacity:1}
+.cat:hover span{color:#fff}
+.cat:hover img{filter:brightness(0) invert(1)}
+/* ---------- feature layout: coloured panel beside the products ---------- */
+.feat{display:grid;grid-template-columns:360px 1fr;gap:16px}
+.feat--flip{grid-template-columns:1fr 360px}
+.feat--flip .feat__panel{order:2}
+.feat__panel{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;padding:44px 40px 40px;color:#fff;background:var(--navy)}
+.feat--flip .feat__panel{background:var(--blue)}
+.feat__panel h2{position:relative;z-index:1;font-size:58px;line-height:.98;font-weight:700;letter-spacing:-.03em}
+.feat__panel h2::before{content:"";display:block;width:48px;height:5px;border-radius:5px;margin-bottom:22px;background:rgba(255,255,255,.85)}
+.feat__panel .btn{position:relative;z-index:1;align-self:flex-start;margin-top:30px}
+.feat__art{position:absolute;right:-16%;bottom:-9%;width:96%;filter:brightness(0) invert(1);opacity:.2;transform:rotate(-12deg)}
+.feat__panel:hover .feat__art{opacity:.3}
+.feat__panel::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 44px rgba(255,255,255,.05),0 0 0 100px rgba(255,255,255,.035)}
+.feat .grid{grid-template-columns:repeat(3,1fr)}
+.feat .card__pic{aspect-ratio:5/4}
+.feat .card__pic img{width:68%;height:auto;aspect-ratio:1}
+.feat .card__name{font-size:17.5px}
+.feat .card__body{padding:18px 20px 20px}
+/* ---------- product cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.card:hover{border-color:transparent;box-shadow:0 24px 48px rgba(16,60,140,.18)}
+.card__pic{position:relative;display:grid;place-items:center;aspect-ratio:1/1;margin:8px 8px 0;border-radius:16px;overflow:hidden;isolation:isolate;container-type:inline-size;background:#f2f3f5}
+/* blue glow behind the product */
+/* thin rings in the corner, echoing the coloured panels */
+.card__pic img{position:relative;width:86%;height:86%;object-fit:contain}
+.card__body{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px}
+.card__type{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#e8f0fc;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.card__name{margin-top:10px;font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.card__name a::after{content:"";position:absolute;inset:0}
+.card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px}
+.card__price{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card__go{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:999px;background:var(--navy);color:#fff}
+.card__go svg{width:16px;height:16px}
+.card:hover .card__go{background:var(--blue)}
+.badge{position:absolute;left:18px;top:18px;z-index:1;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600}
+.card--out .card__pic img{filter:grayscale(1);opacity:.45}
+.center{display:flex;justify-content:center;margin-top:40px}
+/* ---------- Våre fordeler ---------- */
+.perks{padding-top:72px;background:var(--navy);color:#fff;background-image:none}
+.perks h2{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;margin-bottom:40px}
+.perks ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:perk}
+.perks li{position:relative;counter-increment:perk;padding:34px 34px 36px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.perks li::after{content:"0" counter(perk);position:absolute;right:28px;top:22px;font-size:54px;line-height:1;font-weight:600;letter-spacing:-.04em;color:rgba(255,255,255,.1)}
+.perks li>svg{width:60px;height:60px;padding:14px;border-radius:18px;background:rgba(255,255,255,.12);color:#cfe1ff}
+.perks h3{margin-top:26px;font-size:26px;line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.perks p{margin-top:10px;font-size:16.5px;color:rgba(255,255,255,.8)}
+/* ---------- footer ---------- */
+.foot{position:relative;overflow:hidden;background:#0a1f4f;color:rgba(255,255,255,.78);padding:0;background-image:none}
+/* contact card that overlaps the section above */
+.foot__cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-top:72px;padding:44px 52px;border-radius:30px;overflow:hidden;color:#fff;background:var(--blue);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.foot__cta::after{content:"";position:absolute;right:-70px;top:-110px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 50px rgba(255,255,255,.06),0 0 0 110px rgba(255,255,255,.04)}
+.foot__cta>*{position:relative;z-index:1}
+.foot__eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.foot__eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.foot__tel{display:block;margin-top:12px;font-family:var(--text);font-weight:800;font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#fff}
+.foot__hours{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:16.5px;font-weight:600}
+.foot__ctabtns{display:flex;flex-wrap:wrap;gap:12px}
+.foot__ctabtns button{border:1.5px solid rgba(255,255,255,.55);background:none;cursor:pointer}
+/* columns */
+.foot__grid{display:grid;grid-template-columns:1.35fr 1.15fr .8fr 1.1fr;gap:48px;align-items:start;padding:68px 0 40px}
+.foot__logo{width:210px;height:auto}
+.foot__about{margin-top:24px;max-width:300px;font-size:16px;line-height:1.6}
+.foot__age{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:320px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:13.5px;line-height:1.45}
+.foot__age b{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #fff;font-family:var(--display);font-size:17px;font-weight:700;color:#fff}
+.foot h3{margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-family:var(--text)}
+.foot__list{font-size:15px;line-height:1.3}
+.foot__list li{break-inside:avoid}
+.foot__list a{display:block;padding:6px 0;color:rgba(255,255,255,.78)}
+.foot__list a:hover{color:#fff}
+/* two tidy sub-columns that read top to bottom */
+.foot__list--2{columns:2;column-gap:28px}
+.foot__contact{display:grid;gap:10px;padding-top:6px;font-size:15px;line-height:1.4}
+.foot__contact li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center}
+.foot__contact svg{width:32px;height:32px;padding:8px;border-radius:10px;background:rgba(255,255,255,.08);color:#a9c8ff}
+.foot__contact a{color:#fff;font-weight:700}
+.foot__contact a:hover{text-decoration:underline}
+/* giant wordmark */
+.foot__word{margin:0 0 -.16em;font-family:var(--display);font-size:clamp(64px,17.2vw,272px);line-height:.8;font-weight:800;letter-spacing:-.04em;text-align:center;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.07);user-select:none;pointer-events:none}
+.foot__bot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;color:rgba(255,255,255,.62)}
+.foot__bot a:hover{color:#fff;text-decoration:underline}
+.foot__bot span+span::before{content:"·";margin:0 10px}
+.foot__up{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 18px;margin-right:120px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14.5px;font-weight:600;color:#fff}
+.foot__up i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--navy)}
+.foot__up svg{width:14px;height:14px}
+.foot__up:hover{background:rgba(255,255,255,.1)}
+/* ---------- chat button ---------- */
+.chat{position:fixed;right:22px;bottom:22px;z-index:40;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 20px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(12,29,80,.35)}
+.chat svg{width:20px;height:20px}
+/* ---------- age gate ---------- */
+.gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(8,18,48,.72);backdrop-filter:blur(6px)}
+.gate[hidden]{display:none}
+.gate__box{width:100%;max-width:520px;padding:44px 40px 36px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gate__box img{height:52px;width:auto;margin:0 auto 26px}
+.gate h2{font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.gate p{margin-top:12px;color:#55616e}
+.gate__btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.gate__btns a,.gate__btns button{display:grid;place-items:center;height:54px;border:0;border-radius:999px;font-weight:600;font-size:17px;cursor:pointer}
+.gate__yes{background:var(--green);color:#fff}
+.gate__yes:hover{background:#006b50}
+.gate__no{background:var(--mist);color:var(--ink)}
+.gate__no:hover{background:#e3e8f0}
+@media (max-width:1300px){.hero__card{width:330px;right:36px;top:40px}.hero h1{font-size:92px}}
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .top__phone span span{display:none}
+  .search{width:220px}
+  .tiles ul{display:flex;overflow-x:auto;margin:0 -28px -26px;padding:0 28px 32px;scrollbar-width:none}
+  .tiles ul::-webkit-scrollbar{display:none}
+  .tiles li{flex:0 0 112px}
+  .hero h1{font-size:80px}
+  .hero__card{display:none}
+  .hero__in{padding:48px 44px 36px}
+  .hero__chips li{padding:16px 18px;font-size:14.5px}
+  .sec__head h2,.perks h2{font-size:44px}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .feat,.feat--flip{grid-template-columns:1fr}
+  .feat--flip .feat__panel{order:0}
+  .feat__panel{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:20px;min-height:230px;padding:36px}
+  .feat__panel .btn{align-self:flex-end;margin-top:0;flex:none}
+  .feat__art{width:300px;right:18%;bottom:-40%}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .sec{padding:80px 0}
+  .foot__grid{grid-template-columns:1fr 1fr;gap:48px 40px;padding:64px 0 48px}
+  .foot__tel{font-size:52px}
+  .foot__cta{padding:36px 36px}
+}
+/* ---------- phone ---------- */
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .notice p{padding:10px 0}
+  .notice{font-size:13px}
+  .notice__tag{width:60px;padding-right:4px}
+  .notice__tag svg{width:18px;height:18px}
+  .notice .ni{width:15px;height:15px;margin-right:8px}
+  .notice a{height:26px;font-size:12.5px}
+  .notice i{margin:0 22px}
+  .top__row{flex-wrap:wrap;gap:0 6px;height:auto;padding:12px 18px}
+  .top__logo img{height:42px}
+  .top__phone{gap:8px}
+  .top__phone svg{width:18px;height:18px}
+  .top__phone b{font-size:15.5px}
+  .top__icons{gap:0}
+  .iconbtn{width:42px;height:42px}
+  .search{order:5;width:100%;margin-top:10px}
+  .tiles{padding-top:14px}
+  .tiles ul{margin:0 -18px -26px;padding:0 18px 32px;gap:8px}
+  .tiles li{flex:0 0 96px}
+  .tiles a{padding:10px 6px 11px;font-size:13.5px;border-radius:16px}
+  .tiles img{width:38px;height:38px}
+  .hero{padding-top:14px}
+  .hero__box{min-height:0;border-radius:22px}
+  .hero__img{object-position:38% 0%}
+  .hero__box::before{background:rgba(16,60,140,.45)}
+  .hero__in{padding:150px 24px 26px}
+  .hero__chips{grid-template-columns:1fr;margin:0 12px 12px;border-radius:16px}
+  .hero__chips li{padding:13px 16px;font-size:14.5px}
+  .hero__chips svg{width:22px;height:22px}
+  .hero h1{font-size:clamp(40px,13.2vw,54px);margin-top:14px}
+  .hero p{font-size:17.5px;margin-top:16px}
+  .hero__cta{margin-top:26px}
+  .btn{height:50px;padding:0 22px;font-size:16px}
+  .sec{padding:56px 0}
+  .sec__head{margin-bottom:24px}
+  .sec__head h2,.perks h2{font-size:38px}
+  .perks{padding-top:44px}
+  .sec__head h2::before,.perks h2::before{width:38px;height:4px;margin-bottom:14px}
+  .more{height:40px;padding:0 14px;font-size:14.5px}
+  .perks h2{margin-bottom:24px}
+  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;margin:0 -18px;padding:4px 18px 10px;gap:10px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 40%;scroll-snap-align:start;padding:16px 16px 0;border-radius:20px}
+  .cat span{font-size:18px}
+  .cat b{width:30px;height:30px;right:12px;top:12px}
+  .grid,.feat .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .feat{gap:10px}
+  .feat__panel{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;min-height:210px;padding:24px 22px;border-radius:22px}
+  .feat__panel .btn{align-self:flex-start;margin-top:18px;height:44px;padding:0 18px;font-size:15px}
+  .feat__panel h2{font-size:38px}
+  .feat__panel h2::before{width:38px;height:4px;margin-bottom:14px}
+  .feat__art{width:220px;right:-4%;bottom:auto;top:-16%}
+  .feat .card__pic{aspect-ratio:1/1}
+  .feat .card__pic img{width:88%}
+  .feat .card__body{padding:12px 12px 14px}
+  .feat .card__name{font-size:15px}
+  .card__body{padding:12px 12px 14px}
+  .card__name{font-size:15px}
+  .card__price{font-size:17.5px}
+  .card__go{width:32px;height:32px}
+  .badge{left:14px;top:14px}
+  .perks ul{grid-template-columns:1fr;gap:10px}
+  .perks li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:22px 20px}
+  .perks li>svg{width:52px;height:52px;padding:12px;border-radius:14px}
+  .perks li::after{display:none}
+  .perks li>svg{grid-row:1/3}
+  .perks h3{margin-top:0;font-size:21px}
+  .perks p{font-size:15.5px;margin-top:6px}
+  .foot__cta{margin-top:44px;padding:28px 24px;border-radius:24px;gap:22px}
+  .foot__tel{font-size:clamp(34px,10.6vw,44px)}
+  .foot__hours{font-size:15px}
+  .foot__ctabtns{width:100%}
+  .foot__ctabtns .btn{flex:1;justify-content:center;padding:0 16px}
+  .foot__grid{grid-template-columns:1fr;gap:40px;padding:52px 0 40px}
+  .foot__logo{width:180px}
+  .foot__about,.foot__age{max-width:none}
+  .foot__list{font-size:15.5px}
+  .foot__list a{padding:7px 0}
+  .foot__list{columns:2;column-gap:28px}
+  .foot__bot{padding-bottom:92px}
+  .foot__up{margin-right:0}
+  .gate__box{padding:34px 22px 26px}
+  .gate h2{font-size:30px}
+}
+@media (max-width:380px){
+  .card__price{font-size:15px}
+  .card__go{width:28px;height:28px}
+  .card__go svg{width:13px;height:13px}
+  .card__foot{gap:4px}
+  .hero h1{font-size:40px}
+}
+/* ---------- collection page ---------- */
+.card[hidden]{display:none}
+.chead{padding:22px 0 0}
+.chead__box{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:28px;padding:44px 56px 48px;background:var(--navy);color:#fff}
+.chead__box::after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 54px rgba(255,255,255,.05),0 0 0 120px rgba(255,255,255,.035)}
+.chead__art{position:absolute;right:7%;bottom:-22%;width:300px;filter:brightness(0) invert(1);opacity:.2;transform:rotate(-12deg)}
+.chead__box>*:not(img){position:relative;z-index:1}
+.crumbs{display:flex;align-items:center;gap:10px;margin-bottom:auto;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.75)}
+.crumbs a{color:#fff}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs svg{width:14px;height:14px;opacity:.6}
+.chead h1{margin-top:34px;font-size:104px;line-height:.92;font-weight:700;letter-spacing:-.04em}
+.chead h1::before{content:"";display:block;width:48px;height:5px;border-radius:5px;margin-bottom:22px;background:rgba(255,255,255,.85)}
+.chead__count{align-self:flex-start;margin-top:22px;padding:7px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-size:14.5px;font-weight:700}
+.coll{padding:48px 0 104px}
+.coll__in{display:grid;grid-template-columns:288px 1fr;gap:36px;align-items:start}
+.filters{position:sticky;top:112px;border:1px solid var(--line);border-radius:22px;background:#fff;padding:8px 24px 22px}
+.filters__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 14px}
+.filters__head h2{font-size:23px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.linkbtn:hover{color:var(--navy)}
+.fgroup{border-top:1px solid var(--line);padding:18px 0 20px}
+.fgroup h3{margin-bottom:12px;font-family:var(--text);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.fcheck{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:15.5px;font-weight:600;cursor:pointer}
+.fcheck input{width:20px;height:20px;margin:0;accent-color:var(--navy);cursor:pointer}
+.fcheck b{margin-left:auto;min-width:30px;padding:2px 8px;border-radius:999px;background:#e8f0fc;text-align:center;font-size:12.5px;font-weight:700;color:var(--navy)}
+.fnote{margin-bottom:12px;font-size:14.5px;color:#66727f}
+.frange{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frange label{position:relative;display:block;font-size:12.5px;font-weight:700;color:#66727f}
+.frange label span{position:absolute;left:14px;bottom:13px;font-size:14.5px;color:#7b8691}
+.frange input{display:block;width:100%;height:46px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--mist);padding:0 12px 0 38px;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink)}
+.frange input:focus{outline:none;background:#fff;border-color:var(--blue)}
+.factions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.btn--sm{height:44px;padding:0 20px;font-size:14.5px;border:0;cursor:pointer;font-family:inherit}
+.filters__done{display:none}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.cbar__count{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--navy)}
+.cbar__sort{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#66727f}
+.cbar__sort select{height:48px;padding:0 44px 0 20px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23103c8c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px;font:inherit;font-size:15px;font-weight:700;color:var(--navy);appearance:none;-webkit-appearance:none;cursor:pointer}
+.cbar__sort select:hover{border-color:var(--navy)}
+.cbar__toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-family:inherit}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cgrid .card__pic{aspect-ratio:1/1}
+.cgrid .card__pic img{width:82%;height:auto;aspect-ratio:1}
+.card__meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:25px}
+.card__vendor{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7b8691}
+.cempty{display:none;grid-column:1/-1;padding:56px 24px;border:1px dashed var(--line);border-radius:22px;text-align:center;font-weight:600;color:#66727f}
+.cgrid.is-empty .cempty{display:block}
+@media (max-width:1300px){.cgrid{grid-template-columns:repeat(3,1fr)}.chead h1{font-size:88px}}
+@media (max-width:1100px){
+  .chead__box{padding:36px 36px 40px;min-height:260px}
+  .coll__in{display:block}
+  .filters{position:static;display:none;margin-bottom:22px}
+  .filters.is-open{display:block}
+  .filters__done{display:inline-flex}
+  .cbar__toggle{display:inline-flex}
+  .cbar__count{display:none}
+}
+@media (max-width:720px){
+  .chead{padding-top:14px}
+  .chead__box{min-height:220px;padding:24px 24px 28px;border-radius:24px}
+  .chead__art{width:170px;right:-4%;bottom:-16%}
+  .chead h1{margin-top:26px;font-size:clamp(52px,17vw,68px)}
+  .chead h1::before{margin-bottom:16px}
+  .coll{padding:28px 0 64px}
+  .cbar{gap:10px}
+  .cbar__sort>span{display:none}
+  .cbar__sort{flex:1;min-width:0}
+  .cbar__sort select{width:100%;height:46px;padding-left:16px}
+  .cbar__toggle{flex:none}
+  .cbar__toggle{height:46px;padding:0 16px}
+  .cgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cgrid .card__pic{aspect-ratio:1/1}
+  .cgrid .card__pic img{width:88%}
+  .card__vendor{font-size:10.5px}
+}
+/* quick view */
+.card__qv{position:absolute;z-index:2;top:18px;right:18px;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(16,60,140,.16)}
+.card__qv svg{width:16px;height:16px}
+.card__qv:hover{background:var(--navy);color:#fff}
+@media (hover:hover){.card__qv{opacity:0;transform:translateY(-4px)}.card:hover .card__qv,.card__qv:focus-visible{opacity:1}}
+.qv{width:min(920px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:auto;box-shadow:0 40px 90px rgba(10,31,79,.4)}
+.qv::backdrop{background:rgba(10,31,79,.6)}
+.qv__in{display:grid;grid-template-columns:1fr 1.15fr}
+.qv__pic{display:grid;place-items:center;min-height:440px;margin:12px;border-radius:20px;background:#e6eefb}
+.qv__pic img{width:46%}
+.qv__body{display:flex;flex-direction:column;padding:44px 44px 36px 28px}
+.qv__vendor{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7b8691}
+.qv h2{margin-top:10px;padding-right:36px;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.qv__price{margin-top:14px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.qv__opt{margin-top:22px;font-size:14px;font-weight:700;color:#66727f}
+.qv__opt b{color:var(--ink)}
+.qv__vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qv__vals button{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.qv__vals button:hover{border-color:var(--navy)}
+.qv__vals button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.qv__vals button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed;border-color:var(--line)}
+.qv__desc{margin-top:22px;font-size:15.5px;line-height:1.6;color:#55616d}
+.qv__btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:auto;padding-top:28px}
+.qv__btns .btn{border:0;cursor:pointer;font-family:inherit}
+.qv__more{font-size:15px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.qv__more:hover{color:var(--navy)}
+.qv__close{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);cursor:pointer}
+.qv__close:hover{background:var(--navy);color:#fff}
+.qv__close svg{width:18px;height:18px}
+@media (max-width:720px){
+  .card__qv{top:14px;right:14px;width:34px;height:34px;padding:0;justify-content:center}
+  .card__qv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .qv{border-radius:22px}
+  .qv__in{display:block}
+  .qv__pic{min-height:0;aspect-ratio:16/10;margin:10px}
+  .qv__pic img{width:34%}
+  .qv__body{padding:16px 20px 22px}
+  .qv h2{font-size:26px;padding-right:0}
+  .qv__price{font-size:22px}
+  .qv__btns .btn{flex:1;justify-content:center}
+}
+.lang{display:inline-flex;align-items:center;gap:8px;height:44px;margin-right:6px;padding:0 16px 0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:14.5px;font-weight:700;color:var(--navy);cursor:pointer}
+.lang:hover{border-color:var(--navy);background:#e8f0fc}
+.lang svg{flex:none;width:18px;height:18px}
+.lang__short{display:none}
+.lang--m{display:none}
+@media (max-width:720px){.lang__long{display:none}.lang__short{display:inline}.top__icons .lang{display:none}.lang--m{display:inline-flex;height:42px;margin:0;padding:0 16px 0 13px;border-color:rgba(255,255,255,.35);background:none;color:#fff}.lang--m:hover{border-color:#fff;background:rgba(255,255,255,.1)}.lang--m .lang__long{display:inline}.lang--m .lang__short{display:none}.cotop .lang{height:40px;padding:0 12px 0 10px;gap:6px;font-size:13.5px}}
+.top__icons{align-items:center}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:44px}
+.pager[hidden]{display:none}
+.pager button,.pager span{display:grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--navy)}
+.pager button{cursor:pointer}
+.pager button:hover{border-color:var(--navy);background:#e8f0fc}
+.pager [aria-current]{border-color:var(--navy);background:var(--navy);color:#fff}
+.pager span.pager__gap{border:0;background:none;min-width:24px;color:#66727f}
+.pager svg{width:16px;height:16px}
+.pager [aria-label="Forrige side"] svg{transform:rotate(180deg)}
+@media (max-width:720px){.pager{margin-top:28px;gap:6px}.pager button,.pager span{min-width:40px;height:40px;font-size:14px}}
+.card__price small{font-size:.6em;font-weight:700;color:#66727f}
+@media (max-width:720px){.card__price small{display:block;line-height:1.1}}
+/* filter panel */
+.filters{padding:0;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(10,31,79,.06)}
+.filters__head{padding:20px 20px 18px 22px;border-bottom:1px solid var(--line);background:#fff;color:var(--navy)}
+.filters__head h2{display:flex;align-items:center;gap:10px;font-size:19px;white-space:nowrap;color:var(--navy)}
+@media (min-width:1101px){.coll__in{grid-template-columns:312px 1fr;gap:32px}}
+.filters__head h2 svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:#e8f0fc;color:var(--navy)}
+.filters__head .linkbtn{flex:none;height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--navy);text-decoration:none}
+.filters__head .linkbtn:hover{border-color:var(--navy);background:#e8f0fc;color:var(--navy)}
+.fgroup{border-top:0;padding:22px 22px 4px}
+.fgroup+.fgroup{margin-top:18px;border-top:1px solid var(--line);padding-top:22px;padding-bottom:24px}
+.fgroup h3{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.fgroup h3::before{content:"";width:16px;height:3px;border-radius:3px;background:var(--blue)}
+.fcheck{gap:12px;margin-top:8px;padding:11px 12px 11px 14px;border:1px solid transparent;border-radius:14px;background:#f2f3f5;font-size:15px}
+.fcheck:hover{border-color:rgba(16,60,140,.35)}
+.fcheck:has(input:checked){border-color:var(--navy);background:#e8f0fc;color:var(--navy)}
+.fcheck input{flex:none;appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid #b3bcc6;border-radius:7px;background:#fff center/14px no-repeat}
+.fcheck input:checked{border-color:var(--navy);background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+.fcheck input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fcheck b{background:#fff;color:var(--navy)}
+.fcheck:has(input:checked) b{background:var(--navy);color:#fff}
+.fnote{margin-bottom:6px;font-size:14px}
+.fslide{position:relative;height:30px;margin:6px 2px 14px}
+.fslide::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;border-radius:6px;background:#e3e6ea}
+.fslide i{position:absolute;top:12px;height:6px;border-radius:6px;background:var(--navy)}
+.fslide input{position:absolute;left:-2px;right:-2px;top:0;width:calc(100% + 4px);height:30px;margin:0;padding:0;background:none;pointer-events:none;appearance:none;-webkit-appearance:none}
+.fslide input::-webkit-slider-runnable-track{height:30px;background:none}
+.fslide input::-moz-range-track{height:30px;background:none}
+.fslide input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;margin-top:3px;border:3px solid var(--navy);border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(10,31,79,.2);cursor:grab}
+.fslide input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border:3px solid var(--navy);border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(10,31,79,.2);cursor:grab}
+.fslide input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
+.frange input{border-color:transparent;border-radius:14px;background:#f2f3f5}
+.factions{margin-top:18px}
+.factions .btn{height:44px;padding:0 22px}
+.filters__done{margin:0 22px 22px;width:calc(100% - 44px);justify-content:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#MainContent">Hopp til innholdet</a>
+
+<div class="notice">
+  <span class="notice__tag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h3l6 4V5L8 9H5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6M8 15v3.5a1.5 1.5 0 0 0 3 0"/></svg></span>
+  <div class="notice__track"><p><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3.500-3.500M20 15H7l3.500 3.500"/></svg>Problemfritt retur og bytte innen 14 dager</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>Pålitelig garanti og support</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></svg>Sertifiserte og kvalitetstestede produkter</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Kundeservice Mandag - Fredag: 09-17</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg>Startsett fra 59,00 NOK<a href="collection.html">Se Startsett<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3.500-3.500M20 15H7l3.500 3.500"/></svg>Problemfritt retur og bytte innen 14 dager</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>Pålitelig garanti og support</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></svg>Sertifiserte og kvalitetstestede produkter</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Kundeservice Mandag - Fredag: 09-17</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg>Startsett fra 59,00 NOK<a href="collection.html">Se Startsett<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></p><p aria-hidden="true"><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3.500-3.500M20 15H7l3.500 3.500"/></svg>Problemfritt retur og bytte innen 14 dager</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>Pålitelig garanti og support</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></svg>Sertifiserte og kvalitetstestede produkter</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Kundeservice Mandag - Fredag: 09-17</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg>Startsett fra 59,00 NOK<a href="collection.html" tabindex="-1">Se Startsett<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3.500-3.500M20 15H7l3.500 3.500"/></svg>Problemfritt retur og bytte innen 14 dager</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg>Pålitelig garanti og support</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></svg>Sertifiserte og kvalitetstestede produkter</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Kundeservice Mandag - Fredag: 09-17</span><span><i></i><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg>Startsett fra 59,00 NOK<a href="collection.html" tabindex="-1">Se Startsett<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span></p></div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__logo" href="index.html" aria-label="Friske drag"><img src="assets/logo.png" alt="Friske drag" width="400" height="227"></a>
+    <a class="top__phone" href="tel:+4790635935">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.9.7 2.800a2 2 0 0 1-.5 2.100L8 9.9a16 16 0 0 0 6 6l1.3-1.300a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
+      <span><b>+4790635935</b><span>Mandag - Fredag: 09-17</span></span>
+    </a>
+    <form class="search" role="search" action="search.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Søk" aria-label="Søk">
+    </form>
+    <div class="top__icons">
+      <button class="lang" type="button" data-lang data-notr aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.800 3 2.800 15 0 18M12 3c-2.800 3-2.800 15 0 18"/></svg><span class="lang__long">English</span><span class="lang__short">EN</span></button>
+      <a class="iconbtn" href="login.html" aria-label="Logg Inn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a>
+      <a class="iconbtn" href="cart.html" aria-label="Handlevogn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.500l2.3 11h10.400L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<nav class="tiles" aria-label="Kategorier">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html"><img src="assets/icon-hjem.png" alt="" width="40" height="40">Hjem</a></li>
+      <li><a href="collection.html" aria-current="page"><img src="assets/nav-startsett.png" alt="" width="40" height="40">Startsett</a></li>
+      <li><a href="e-juice.html"><img src="assets/nav-ejuice.png" alt="" width="40" height="40">E-juice</a></li>
+      <li><a href="snusaroma.html"><img src="assets/nav-ejuice.png" alt="" width="40" height="40">Snusaroma</a></li>
+      <li><a href="mods.html"><img src="assets/icon-mods.png" alt="" width="40" height="40">Mods</a></li>
+      <li><a href="tanks.html"><img src="assets/nav-tanker.png" alt="" width="40" height="40">Tanker</a></li>
+      <li><a href="coiler.html"><img src="assets/nav-coiler.png" alt="" width="40" height="40">Coiler</a></li>
+      <li><a href="snus.html"><img src="assets/icon-snus-nav.png" alt="" width="40" height="40">Snus</a></li>
+      <li><a href="vape-tilbehor.html"><img src="assets/nav-tilbehor.png" alt="" width="40" height="40">Tilbehør</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="MainContent">
+
+  <section class="chead">
+    <div class="wrap">
+      <div class="chead__box">
+        <nav class="crumbs" aria-label="Brødsmuler"><a href="index.html">Hjem</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Kit</span></nav>
+        <h1>Kit</h1>
+        <p class="chead__count"><span data-count>13 produkter</span></p>
+        <img class="chead__art" src="assets/icon-kits.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="coll">
+    <div class="wrap coll__in">
+
+      <form class="filters" id="filters" aria-label="Filtrer og sorter">
+        <div class="filters__head"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filtrer og sorter</span></h2><button class="linkbtn" type="reset">Slett alt</button></div>
+        <div class="fgroup">
+          <h3>Availability</h3>
+          <label class="fcheck"><input type="checkbox" name="stock" value="1">På lager<b>13</b></label>
+          <label class="fcheck"><input type="checkbox" name="stock" value="0">Ikke på lager<b>8</b></label>
+        </div>
+        <div class="fgroup">
+          <h3>Price</h3>
+          <p class="fnote">Høyeste pris er 849,00 kr</p>
+          <div class="frange">
+            <label>Fra<span>kr</span><input type="number" name="min" min="0" max="849" inputmode="numeric" placeholder="0"></label>
+            <label>Til<span>kr</span><input type="number" name="max" min="0" max="849" inputmode="numeric" placeholder="849"></label>
+          </div>
+          <div class="factions"><button class="linkbtn" type="button" data-reset-price>Nullstille</button><button class="btn btn--navy btn--sm" type="submit">Søke om</button></div>
+        </div>
+        <button class="btn btn--navy btn--sm filters__done" type="button" data-close>Klar</button>
+      </form>
+
+      <div class="coll__main">
+        <div class="cbar">
+          <p class="cbar__count" data-count>13 produkter</p>
+          <button class="btn btn--sm cbar__toggle" type="button" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filtrer og sorter</button>
+          <label class="cbar__sort"><span>Sorter etter:</span>
+            <select id="sort" aria-label="Sorter etter">
+              <option value="rel">Mest relevant</option>
+              <option value="best" selected>Bestselger</option>
+              <option value="az">Alfabetisk, A–Å</option>
+              <option value="za">Alfabetisk, Å–A</option>
+              <option value="plo">Pris, lav til høy</option>
+              <option value="phi">Pris, høy til lav</option>
+              <option value="old">Dato, gammelt til nytt</option>
+              <option value="new">Dato, nytt til gammelt</option>
+            </select>
+          </label>
+        </div>
+        <div class="cgrid" id="cgrid">
+        <article class="card" data-i="0" data-price="299.00" data-title="OXVA Xlim GO Lite Pod Kit 30W" data-date="2026-10-07T13:04:14" data-stock="1"><button class="card__qv" type="button" data-qv="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="product.html">OXVA Xlim GO Lite Pod Kit 30W</a></h3><div class="card__foot"><span class="card__price">299,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="1" data-price="479.00" data-title="OXVA Xlim Pro 3 Pod Kit" data-date="2026-12-15T13:31:33" data-stock="1"><button class="card__qv" type="button" data-qv="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">OXVA</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/oxva-xlim-pro-3-pod-kit">OXVA Xlim Pro 3 Pod Kit</a></h3><div class="card__foot"><span class="card__price">479,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="2" data-price="109.00" data-title="Innokin Sceptre MTL Pod Kit 20W Carbon Collection" data-date="2026-04-21T01:00:55" data-stock="1"><button class="card__qv" type="button" data-qv="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">Innokin</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/innokin-sceptre-mtl-pod-kit-20w-carbon-collection">Innokin Sceptre MTL Pod Kit 20W Carbon Collection</a></h3><div class="card__foot"><span class="card__price">109,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="3" data-price="429.00" data-title="Nexlim GO Pod Kit" data-date="2026-10-05T12:34:05" data-stock="1"><button class="card__qv" type="button" data-qv="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">OXVA</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/nexlim-go-pod-kit">Nexlim GO Pod Kit</a></h3><div class="card__foot"><span class="card__price">429,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="4" data-price="99.00" data-title="Innokin Sceptre Pod Kit 20W" data-date="2026-04-21T01:00:52" data-stock="1"><button class="card__qv" type="button" data-qv="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">Innokin</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/innokin-sceptre-pod-kit-20w">Innokin Sceptre Pod Kit 20W</a></h3><div class="card__foot"><span class="card__price">99,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="5" data-price="419.00" data-title="Vaporesso Xros 6 Mini, Esigarett Pod Kit" data-date="2026-12-15T13:31:34" data-stock="1"><button class="card__qv" type="button" data-qv="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/vaporesso-xros-6-mini-esigarett-pod-kit">Vaporesso Xros 6 Mini, Esigarett Pod Kit</a></h3><div class="card__foot"><span class="card__price">419,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="6" data-price="599.00" data-title="Vaporesso Gtx One Pro 40W - Kit" data-date="2026-11-02T15:42:34" data-stock="1"><button class="card__qv" type="button" data-qv="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">Vaporesso</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/vaporesso-gtx-one-pro-40w-kit-black">Vaporesso Gtx One Pro 40W - Kit</a></h3><div class="card__foot"><span class="card__price">599,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="7" data-price="579.00" data-title="OXVA VPrime 2 Pod Kit" data-date="2026-12-15T13:31:32" data-stock="1"><button class="card__qv" type="button" data-qv="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/oxva-vprime-2-pod-kit">OXVA VPrime 2 Pod Kit</a></h3><div class="card__foot"><span class="card__price">579,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="8" data-price="549.00" data-title="OXVA NeXlim 2 Pod Vape Kit" data-date="2026-12-15T13:31:33" data-stock="1"><button class="card__qv" type="button" data-qv="8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/oxva-nexlim-2-pod-vape-kit">OXVA NeXlim 2 Pod Vape Kit</a></h3><div class="card__foot"><span class="card__price">549,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="9" data-price="599.00" data-title="Luxe XR Max 2 Pod Kit 80W" data-date="2026-12-15T13:31:35" data-stock="1"><button class="card__qv" type="button" data-qv="9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/luxe-xr-max-2-pod-kit-80w">Luxe XR Max 2 Pod Kit 80W</a></h3><div class="card__foot"><span class="card__price">599,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="10" data-price="249.00" data-title="Nevoks Feelin 2 30W Pod Kit" data-date="2026-07-02T10:29:44" data-stock="1"><button class="card__qv" type="button" data-qv="10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__vendor">NORDAMP AS</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/nevoks-feelin-2-30w-pod-kit">Nevoks Feelin 2 30W Pod Kit</a></h3><div class="card__foot"><span class="card__price">249,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="11" data-price="849.00" data-title="Armour S Itank T 100W Kit - Yellow" data-date="2026-12-09T14:27:27" data-stock="1"><button class="card__qv" type="button" data-qv="11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">Vaporesso</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/armour-s-itank-t-100w-kit-yellow">Armour S Itank T 100W Kit - Yellow</a></h3><div class="card__foot"><span class="card__price">849,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+        <article class="card" data-i="12" data-price="59.00" data-title="PHIX Basic KIT Esigarett Vape - uten pod" data-date="2026-04-21T00:54:01" data-stock="1"><button class="card__qv" type="button" data-qv="12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Quick view</span></button><div class="card__pic"><img src="assets/icon-kits.png" alt="" loading="lazy"></div><div class="card__body"><div class="card__meta"><span class="card__type">Startkit</span><span class="card__vendor">PHIX</span></div><h3 class="card__name"><a href="https://friskedrag.no/products/phix-basic-kit-15578">PHIX Basic KIT Esigarett Vape - uten pod</a></h3><div class="card__foot"><span class="card__price">59,00 NOK</span><span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></article>
+          <p class="cempty">Ingen produkter funnet</p>
+        </div>
+        <nav class="pager" id="pager" aria-label="Sider" hidden></nav>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec perks">
+    <div class="wrap">
+      <h2>Våre fordeler</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.500c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.500V6z"/><path d="m9 12 2.2 2.200L15.2 10"/></svg>
+          <h3>Pålitelig garanti og support</h3>
+          <p>Full garantidekning med dedikert assistanse etter garantien når du trenger det.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h14l-3.5-3.500M20 15H6l3.5 3.5"/></svg>
+          <h3>Problemfritt retur og bytte</h3>
+          <p>Ikke fornøyd? Returner eller bytt produktet ditt innen 14 dager—uten stress.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="6"/><path d="m9.7 9.6 1.6 1.6 3-3.200M8.5 14.5 7 21l5-2.5 5 2.5-1.5-6.5"/></svg>
+          <h3>Sertifiserte og kvalitetstestede produkter</h3>
+          <p>Hvert produkt er grundig testet og fullt sertifisert for din trygghet.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="qv" id="qv" aria-labelledby="qv-title">
+  <button class="qv__close" type="button" aria-label="Lukk" data-qv-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="qv__in">
+    <div class="qv__pic"><img src="assets/icon-kits.png" alt=""></div>
+    <div class="qv__body">
+      <p class="qv__vendor" data-f="v"></p>
+      <h2 id="qv-title" data-f="t"></h2>
+      <p class="qv__price" data-f="p"></p>
+      <p class="qv__opt" data-f="o"></p>
+      <div class="qv__vals" data-f="vals"></div>
+      <p class="qv__desc" data-f="d"></p>
+      <div class="qv__btns"><button class="btn btn--navy" type="button">Legg i handlekurv</button><a class="qv__more" data-f="u" href="#">Vis alle detaljer</a></div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot" id="bunn">
+  <div class="wrap">
+
+    <div class="foot__cta">
+      <div>
+        <span class="foot__eyebrow">Kontakt oss</span>
+        <a class="foot__tel" href="tel:+4790635935">+4790635935</a>
+        <span class="foot__hours">Mandag - Fredag: 09-17</span>
+      </div>
+      <div class="foot__ctabtns">
+        <a class="btn btn--light" href="contact.html">Kontakt oss <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn btn--ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+      </div>
+    </div>
+
+    <div class="foot__grid">
+      <div>
+        <a href="index.html"><img class="foot__logo" src="assets/logo-white.png" alt="Friske drag" width="600" height="341" loading="lazy"></a>
+        <p class="foot__about">Her vil du finne produkter som kan hjelpe deg med å stumpe røyken.</p>
+        <p class="foot__age"><b aria-hidden="true">18+</b>Du må være over 18 år gammel for og handle produkter hos oss</p>
+      </div>
+
+      <nav aria-labelledby="foot-kat">
+        <h3 id="foot-kat">Kategorier</h3>
+        <ul class="foot__list foot__list--2">
+          <li><a href="collection.html">Startsett</a></li>
+          <li><a href="e-juice.html">E-juice</a></li>
+          <li><a href="snusaroma.html">Snusaroma</a></li>
+          <li><a href="mods.html">Mods</a></li>
+          <li><a href="tanks.html">Tanker</a></li>
+          <li><a href="coiler.html">Coiler</a></li>
+          <li><a href="snus.html">Snus</a></li>
+          <li><a href="vape-tilbehor.html">Tilbehør</a></li>
+          <li><a href="papes.html">Papes</a></li>
+          <li><a href="bonger-tilbehor.html">Bonger</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="foot-info">
+        <h3 id="foot-info">Informasjon</h3>
+        <ul class="foot__list">
+          <li><a href="contact.html">Kontakt oss</a></li>
+          <li><a href="legal-notice.html">Legal Notice</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="refund-policy.html">Refund Policy</a></li>
+          <li><a href="shipping-policy.html">Shipping Policy</a></li>
+          <li><a href="terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Friskedrag</h3>
+        <ul class="foot__contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><address style="font-style:normal">Liamyrane 5, 5132 Nyborg</address></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg><span>Tel: <a href="tel:+4790635935">+4790635935</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mandag - Fredag: 09-17</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 10h3a1 1 0 0 1 1 1v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg><span>Org nummer: 817187742</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot__word" aria-hidden="true">Friske drag</p>
+
+  <div class="wrap">
+    <div class="foot__bot">
+      <div><span>© 2026, <a href="index.html">Friske drag</a></span></div>
+      <button class="lang lang--m" type="button" data-lang data-notr aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.800 3 2.800 15 0 18M12 3c-2.800 3-2.800 15 0 18"/></svg><span class="lang__long">English</span><span class="lang__short">EN</span></button>
+      <a class="foot__up" href="#MainContent" aria-label="Til toppen">Til toppen <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a>
+    </div>
+  </div>
+</footer>
+
+<button class="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.600A8 8 0 1 1 21 12z"/></svg>Chat</button>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate__box">
+    <img src="assets/logo.png" alt="" width="400" height="227">
+    <h2 id="gate-h">Er du over 18 år?</h2>
+    <p>Du må være over 18 år gammel for og handle produkter hos oss</p>
+    <div class="gate__btns">
+      <button class="gate__yes" type="button" id="gate-yes">Ja</button>
+      <a class="gate__no" href="">Nei</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),ok=false;
+  try{ok=sessionStorage.getItem('fd-age')==='ok';}catch(e){}
+  if(ok){gate.hidden=true;return;}
+  document.documentElement.style.overflow='hidden';
+  document.getElementById('gate-yes').addEventListener('click',function(){
+    try{sessionStorage.setItem('fd-age','ok');}catch(e){}
+    gate.hidden=true;document.documentElement.style.overflow='';
+  });
+  document.getElementById('gate-yes').focus();
+})();
+/* collection: sorting and filters work on the products already on the page */
+(function(){
+  var grid=document.getElementById('cgrid'),form=document.getElementById('filters'),sort=document.getElementById('sort');
+  if(!grid||!form||!sort)return;
+  var cards=[].slice.call(grid.querySelectorAll('.card')),empty=grid.querySelector('.cempty');
+  var cmp={rel:function(a,b){return a.dataset.i-b.dataset.i;},best:function(a,b){return a.dataset.i-b.dataset.i;},
+    az:function(a,b){return a.dataset.title.localeCompare(b.dataset.title,'nb');},za:function(a,b){return b.dataset.title.localeCompare(a.dataset.title,'nb');},
+    plo:function(a,b){return a.dataset.price-b.dataset.price;},phi:function(a,b){return b.dataset.price-a.dataset.price;},
+    old:function(a,b){return a.dataset.date<b.dataset.date?-1:1;},'new':function(a,b){return a.dataset.date>b.dataset.date?-1:1;}};
+  var PER=24,page=1,pager=document.getElementById('pager');
+  function apply(keep){
+    if(keep!==true)page=1;
+    var st=[].map.call(form.querySelectorAll('[name=stock]:checked'),function(c){return c.value;});
+    var mn=parseFloat(form.min.value),mx=parseFloat(form.max.value),n=0,hit=[];
+    cards.slice().sort(cmp[sort.value]).forEach(function(c){
+      var p=+c.dataset.price,ok=(!st.length||st.indexOf(c.dataset.stock)>-1)&&(isNaN(mn)||p>=mn)&&(isNaN(mx)||p<=mx);
+      c.hidden=true;if(ok){n++;hit.push(c);}grid.insertBefore(c,empty);
+    });
+    var pages=Math.ceil(n/PER)||1;page=Math.min(page,pages);
+    hit.slice((page-1)*PER,page*PER).forEach(function(c){c.hidden=false;});
+    grid.classList.toggle('is-empty',!n);
+    [].forEach.call(document.querySelectorAll('[data-count]'),function(e){e.textContent=n+(n===1?' produkt':' produkter');});
+    [].forEach.call(document.querySelectorAll('[data-rcount]'),function(e){e.textContent=n+(n===1?' result':' results');});
+    if(pager){
+      pager.hidden=pages<2;pager.innerHTML='';
+      var add=function(label,p,cur,aria){var b=document.createElement(cur?'span':'button');if(!cur){b.type='button';b.dataset.p=p;}else b.setAttribute('aria-current','page');
+        if(aria){b.setAttribute('aria-label',aria);b.innerHTML=label;}else b.textContent=label;pager.appendChild(b);};
+      var gap=function(){var s=document.createElement('span');s.className='pager__gap';s.textContent='…';pager.appendChild(s);};
+      var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      if(page>1)add(CH,page-1,false,'Forrige side');
+      for(var i=1,last=0;i<=pages;i++){
+        if(i===1||i===pages||Math.abs(i-page)<=1){if(last&&i-last>1)gap();add(String(i),i,i===page);last=i;}
+      }
+      if(page<pages)add(CH,page+1,false,'Neste side');
+    }
+  }
+  if(pager)pager.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;page=+b.dataset.p;apply(true);
+    var y=grid.getBoundingClientRect().top+window.pageYOffset-150;window.scrollTo(0,Math.max(0,y));});
+  sort.addEventListener('change',apply);
+  form.addEventListener('change',apply);
+  form.addEventListener('submit',function(e){e.preventDefault();apply();});
+  apply();
+  form.addEventListener('reset',function(){setTimeout(apply,0);});
+  form.querySelector('[data-reset-price]').addEventListener('click',function(){form.min.value='';form.max.value='';apply();});
+  var tg=document.querySelector('.cbar__toggle');
+  function open(v){form.classList.toggle('is-open',v);tg.setAttribute('aria-expanded',v);}
+  tg.addEventListener('click',function(){open(!form.classList.contains('is-open'));});
+  form.querySelector('[data-close]').addEventListener('click',function(){open(false);});
+})();
+/* quick view: product details in a dialog */
+(function(){
+  var D=[{"t":"OXVA Xlim GO Lite Pod Kit 30W","v":"NORDAMP AS","u":"product.html","p":"299,00 NOK","o":"Color","vals":[["Black",0],["Black Carbon",0],["Brun",1],["Light Blue",1],["Light Pink",1],["Light Purple",1],["Mist Blue",1],["Mist White",1]],"d":"OXVA Xlim Go Lite OXVA Xlim Go Lite er et slankt og lett pod-sett i Xlim-serien med et 1000 mAh batteri og 5 til 30 W styrke. Den kjører på Unitech 2.0 og veier 41,5 g, noe som gjør den til et av de letteste settene i Xlim-serien."},{"t":"OXVA Xlim Pro 3 Pod Kit","v":"OXVA","u":"https://friskedrag.no/products/oxva-xlim-pro-3-pod-kit","p":"479,00 NOK","o":"Farge","vals":[["Black Carbon",1],["Titanium Silk",0],["White Blue",0],["Pink Silk",0],["Purple Silk",0]],"d":"OXVA Xlim Pro 3, Esigarett Podsystem 1500mAh OXVA Xlim Pro 3! Oppgradert til 1500mAh batterikapasitet, større skjerm og nytt design. Opptil 30 Watt, med smart funksjon som stiller seg automatisk inn etter pod'en du benytter. Pod'en fylles enkelt fra toppen og rommer 3ml ejuice."},{"t":"Innokin Sceptre MTL Pod Kit 20W Carbon Collection","v":"Innokin","u":"https://friskedrag.no/products/innokin-sceptre-mtl-pod-kit-20w-carbon-collection","p":"109,00 NOK","o":"Farge","vals":[["Carbon Black",0],["Carbon Silver",1]],"d":"Innokin Sceptre Pod Kit. MTL Carbon Collection Edition. 20W Max Output 1400mAh Internal Battery Tilgjengelig i flere farger"},{"t":"Nexlim GO Pod Kit","v":"OXVA","u":"https://friskedrag.no/products/nexlim-go-pod-kit","p":"429,00 NOK","o":"Farge","vals":[["Space Grey",1],["Silky Purple",1],["Black Warrior",1]],"d":"Nexlim GO Pod Kit er et startkit fra OXVA som passer godt for deg som vil ha en enkel og komplett løsning. Tankkapasitet: 4ml Batteri: 1800mAh Bruk: Pod Vape kit"},{"t":"Innokin Sceptre Pod Kit 20W","v":"Innokin","u":"https://friskedrag.no/products/innokin-sceptre-pod-kit-20w","p":"99,00 NOK","o":"Farge","vals":[["Groove Black",0],["Grey",1],["Black",1],["Vouge Grey",0],["Vouge Green",1]],"d":"Innokin Sceptre Pod Kit 20W Max Output 1400mAh Internt Batteri Tilgjengelig i flere farger"},{"t":"Vaporesso Xros 6 Mini, Esigarett Pod Kit","v":"NORDAMP AS","u":"https://friskedrag.no/products/vaporesso-xros-6-mini-esigarett-pod-kit","p":"419,00 NOK","o":"Farge","vals":[["Sølv",1],["Black",1],["Grønn",1]],"d":"Selv om den er mindre og enklere enn den fullstørrelse versjonen, er VAPORESSO XROS 6 overraskende tilpassbar. I tillegg til justerbar luftstrøm, har den to effektmodus (ECO og POWER) som kan velges ved å inhale to ganger raskt."},{"t":"Vaporesso Gtx One Pro 40W - Kit","v":"Vaporesso","u":"https://friskedrag.no/products/vaporesso-gtx-one-pro-40w-kit-black","p":"599,00 NOK","o":"Farge","vals":[["Svart",0],["Brun",1],["Rosa",1],["Rød",1],["Sølv",1]],"d":"Vaporesso GTX ONE PRO 40W Startpakke, med et 3000mAh batteri, 5-40W utgang, og tilbyr justerbar luftstrøm for MTL eller DL vaping. Utstyrt med et integrert oppladbart batteri, har Vaporesso økt størrelsen på batteriet med 50% fra Vaporesso GTX ONE og kan lades via USB-C port."},{"t":"OXVA VPrime 2 Pod Kit","v":"NORDAMP AS","u":"https://friskedrag.no/products/oxva-vprime-2-pod-kit","p":"579,00 NOK","o":"Farge","vals":[["Black Carbon",0],["Lilla",0],["Blå",1]],"d":"Oxva VPrime 2 er et allsidig, men enkelt å bruke refillbart pod-kit. Det drives av et stort innebygd 3400mAh-batteri og gir en effekt på 5–60W, noe som gjør at det varer for de fleste vapers minst en dag på én lading."},{"t":"OXVA NeXlim 2 Pod Vape Kit","v":"NORDAMP AS","u":"https://friskedrag.no/products/oxva-nexlim-2-pod-vape-kit","p":"549,00 NOK","o":"Color","vals":[["Hvit",1],["Grønn",1],["Black",1],["Flerfarget",0]],"d":"OXVA NeXlim 2 Pod Vape Kit OXVA NeXlim 2 Pod Vape Kit er et kraftig refillbart pods-system laget for vapere som vil ha sterkere smak, lengre batterilevetid og mer kontroll fra en kompakt hverdagsenhet."},{"t":"Luxe XR Max 2 Pod Kit 80W","v":"NORDAMP AS","u":"https://friskedrag.no/products/luxe-xr-max-2-pod-kit-80w","p":"599,00 NOK","o":"Color","vals":[["Lilla",1],["Rød",1],["Sølv",1]],"d":"Vaporesso LUXE XR Max 2 80W, Esigarett Sett Ett meget kompakt esigarett sett fra Vaporesso med oppgradert batterikapasitet til hele 3200mAh. Settet benytter den velkjente GTX serien av coiler som er svært gode på smak."},{"t":"Nevoks Feelin 2 30W Pod Kit","v":"NORDAMP AS","u":"https://friskedrag.no/products/nevoks-feelin-2-30w-pod-kit","p":"249,00 NOK","o":"Color","vals":[["Crimson Red",0],["Ice Green",0],["Midnight Black",0],["Royal Purple",1]],"d":"Oppfølgeren til Q-Bar er endelig her! Nevoks Feelin 2 Kit er et elegant og sofistikert pod-sett som passer for både nye og erfarne dampere."},{"t":"Armour S Itank T 100W Kit - Yellow","v":"Vaporesso","u":"https://friskedrag.no/products/armour-s-itank-t-100w-kit-yellow","p":"849,00 NOK","o":"Title","vals":[],"d":""},{"t":"PHIX Basic KIT Esigarett Vape - uten pod","v":"PHIX","u":"https://friskedrag.no/products/phix-basic-kit-15578","p":"59,00 NOK","o":"Farge","vals":[["Rose Gold",1],["Red",1]],"d":"PHIX Basic KIT esigarett vape kit uten pod. Inkludert i pakken: 1x PHIX Basic Mod."}];
+  var dlg=document.getElementById('qv');if(!dlg||!dlg.showModal)return;
+  function f(k){return dlg.querySelector('[data-f='+k+']');}
+  function pick(d,name){f('o').innerHTML='';f('o').appendChild(document.createTextNode(d.o+': '));var b=document.createElement('b');b.textContent=name;f('o').appendChild(b);
+    [].forEach.call(f('vals').children,function(c){c.setAttribute('aria-pressed',c.textContent===name);});}
+  function open(i){var d=D[i];
+    f('v').textContent=d.v;f('t').textContent=d.t;f('p').textContent=d.p;f('d').textContent=d.d;f('d').hidden=!d.d;f('u').href=d.u;
+    var box=f('vals');box.innerHTML='';f('o').hidden=box.hidden=!d.vals.length;
+    d.vals.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[0];b.disabled=!v[1];b.addEventListener('click',function(){pick(d,v[0]);});box.appendChild(b);});
+    var first=d.vals.filter(function(v){return v[1];})[0];if(first)pick(d,first[0]);
+    dlg.showModal();}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-qv]');if(b){e.preventDefault();open(+b.dataset.qv);}});
+  dlg.querySelector('[data-qv-close]').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+})();
+</script>
+<script src="assets/search.js"></script>
+<script src="assets/filter.js"></script>
+<script src="assets/cart.js"></script>
+<script src="assets/chat.js"></script>
+<script src="assets/lang.js"></script>
+</body>
+</html>
