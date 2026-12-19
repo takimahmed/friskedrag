@@ -106,6 +106,8 @@
     [/^(.+) fra kundeservice ble med i chatten$/,function(m){return m[1]+' from customer service joined the chat';}],
     [/^(.+) skriver …$/,function(m){return m[1]+' is typing …';}],
     [/^Hei, jeg heter (.+)\. Hva kan jeg hjelpe deg med\?$/,function(m){return 'Hi, my name is '+m[1]+'. What can I help you with?';}],
+    [/^(\d+) på lager$/,function(m){return m[1]+' in stock';}],
+    [/^Kun (\d+) igjen på lager$/,function(m){return 'Only '+m[1]+' left in stock';}],
     [/^Forventet (.+)$/,function(m){return 'Expected '+m[1];}],
     [/^Ordre (#\d+)$/,function(m){return 'Order '+m[1];}],
     [/^(\d+)\. ([a-zæøå]+) (\d{4})$/,function(m){return MON[m[2]]?m[1]+' '+MON[m[2]]+' '+m[3]:null;}],
@@ -113,6 +115,7 @@
     [/^Reduser mengde for (.+)$/,function(m){return 'Decrease quantity for '+m[1];}],
     [/^Øk mengde for (.+)$/,function(m){return 'Increase quantity for '+m[1];}],
     [/^Fjern (.+)$/,function(m){return 'Remove '+m[1];}],
+    [/^Farge: $/,function(){return 'Colour: ';}],
     [/^Farge: (.+)$/,function(m){return 'Colour: '+m[1];}],
     [/^Color: Brun$/,function(){return 'Color: Brown';}],
     [/^(.*)\(forhåndsvisning\)$/,function(m){return m[1]+'(preview)';}]

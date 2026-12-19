@@ -64,7 +64,7 @@
   try{ITEMS=JSON.parse(localStorage.getItem(KEY));}catch(e){}
   if(!Array.isArray(ITEMS))ITEMS=[
     {t:'OXVA Xlim GO Lite Pod Kit 30W',o:'Color: Brun',p:299,q:1,u:'product.html',img:'assets/icon-kits.png'},
-    {t:'Nexlim GO Pod Kit',o:'Farge: Space Grey',p:429,q:2,u:'https://friskedrag.no/products/nexlim-go-pod-kit',img:'assets/icon-kits.png'}
+    {t:'Nexlim GO Pod Kit',o:'Farge: Space Grey',p:429,q:2,u:'product.html?p=nexlim-go-pod-kit',img:'assets/icon-kits.png'}
   ];
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ITEMS));}catch(e){}}
   function add(it){
@@ -147,8 +147,8 @@
     }else{
       var h=document.querySelector('.prod__buy h1'),c=document.querySelector('[data-color]'),n=document.getElementById('qty');
       if(!h)return;
-      it={t:h.textContent,o:c?'Color: '+c.textContent:'',p:price(document.querySelector('.prod__price').textContent),
-          q:Math.max(1,parseInt(n&&n.value,10)||1),u:location.pathname.split('/').pop()||'product.html',img:'assets/icon-kits.png'};
+      var lab=c&&c.parentNode;it={t:h.textContent,o:c&&c.textContent&&!lab.parentNode.hidden?lab.textContent.trim():'',p:price(document.querySelector('.prod__price').textContent),
+          q:Math.max(1,parseInt(n&&n.value,10)||1),u:(location.pathname.split('/').pop()||'product.html')+location.search,img:document.querySelector('.prod__pic img').getAttribute('src')};
     }
     add(it);open();
   },true);

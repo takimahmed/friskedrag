@@ -524,6 +524,11 @@ a,button,a *,button *,a::before,a::after,input,select,textarea,.card,.card *,.or
 .factions{margin-top:18px}
 .factions .btn{height:44px;padding:0 22px}
 .filters__done{margin:0 22px 22px;width:calc(100% - 44px);justify-content:center}
+.qv__stock{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:14.5px;font-weight:700;color:#0a6b52}
+.qv__stock[hidden]{display:none}
+.qv__stock::before{content:"";width:10px;height:10px;border-radius:50%;background:#12a67c;box-shadow:0 0 0 4px rgba(18,166,124,.18)}
+.stock.is-low{color:#b45309}
+.stock.is-low::before{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.2)}
 </style>
 </head>
 <body>
@@ -666,6 +671,7 @@ a,button,a *,button *,a::before,a::after,input,select,textarea,.card,.card *,.or
       <p class="qv__price" data-f="p"></p>
       <p class="qv__opt" data-f="o"></p>
       <div class="qv__vals" data-f="vals"></div>
+      <p class="qv__stock stock" data-f="s"></p>
       <p class="qv__desc" data-f="d"></p>
       <div class="qv__btns"><button class="btn btn--navy" type="button">Legg i handlekurv</button><a class="qv__more" data-f="u" href="#">Vis alle detaljer</a></div>
     </div>
@@ -825,13 +831,16 @@ a,button,a *,button *,a::before,a::after,input,select,textarea,.card,.card *,.or
   var D=[];
   var dlg=document.getElementById('qv');if(!dlg||!dlg.showModal)return;
   function f(k){return dlg.querySelector('[data-f='+k+']');}
-  function pick(d,name){f('o').innerHTML='';f('o').appendChild(document.createTextNode(d.o+': '));var b=document.createElement('b');b.textContent=name;f('o').appendChild(b);
+  function fdStock(t,v){var s=t+'|'+(v||''),h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return 2+h%37;}
+  function fdStockText(n){return n<=5?'Kun '+n+' igjen på lager':n+' på lager';}
+  function st(d,name,ok){var e=f('s');e.hidden=!ok;if(!ok)return;var n=fdStock(d.t,name);e.textContent=fdStockText(n);e.classList.toggle('is-low',n<=5);}
+  function pick(d,name){st(d,name,true);f('o').innerHTML='';f('o').appendChild(document.createTextNode(d.o+': '));var b=document.createElement('b');b.textContent=name;f('o').appendChild(b);
     [].forEach.call(f('vals').children,function(c){c.setAttribute('aria-pressed',c.textContent===name);});}
   function open(i){var d=D[i];
     f('v').textContent=d.v;f('t').textContent=d.t;f('p').textContent=d.p;f('d').textContent=d.d;f('d').hidden=!d.d;f('u').href=d.u;
     var box=f('vals');box.innerHTML='';f('o').hidden=box.hidden=!d.vals.length;
     d.vals.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[0];b.disabled=!v[1];b.addEventListener('click',function(){pick(d,v[0]);});box.appendChild(b);});
-    var first=d.vals.filter(function(v){return v[1];})[0];if(first)pick(d,first[0]);
+    var first=d.vals.filter(function(v){return v[1];})[0];if(first)pick(d,first[0]);else{var c=document.querySelector('.card[data-i="'+i+'"]');st(d,'',!d.vals.length&&!(c&&c.dataset.stock==='0'));}
     dlg.showModal();}
   document.addEventListener('click',function(e){var b=e.target.closest('[data-qv]');if(b){e.preventDefault();open(+b.dataset.qv);}});
   dlg.querySelector('[data-qv-close]').addEventListener('click',function(){dlg.close();});
